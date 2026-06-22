@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "/chateau-mestral/index.html" },
+    { "source": "/(.*)", "destination": "/chateau-mestral/$1" }
+  ]
+}
