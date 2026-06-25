@@ -1,9 +1,15 @@
 {
   "rewrites": [
-    { "source": "/saint-prex",        "destination": "/saint-prex/index.html" },
-    { "source": "/saint-prex/(.*)",   "destination": "/saint-prex/$1" },
-    { "source": "/chateau-mestral",   "destination": "/chateau-mestral/index.html" },
-    { "source": "/chateau-mestral/(.*)", "destination": "/chateau-mestral/$1" },
-    { "source": "/",                  "destination": "/saint-prex/index.html" }
+    { "source": "/saint-prex",                      "destination": "/saint-prex/index.html" },
+    { "source": "/saint-prex/(.*)",                 "destination": "/saint-prex/$1" },
+    { "source": "/chateau-mestral",                 "destination": "/chateau-mestral/index.html" },
+    { "source": "/chateau-mestral/(.*)",            "destination": "/chateau-mestral/$1" },
+    { "source": "/index.html",                      "destination": "/saint-prex/index.html" },
+    { "source": "/01_presentation_rdv.html",        "destination": "/saint-prex/01_presentation_rdv.html" },
+    { "source": "/02_timeline.html",                "destination": "/saint-prex/02_timeline.html" },
+    { "source": "/03_cartographie_acheteurs.html",  "destination": "/saint-prex/03_cartographie_acheteurs.html" },
+    { "source": "/04_site_apercu.html",             "destination": "/saint-prex/04_site_apercu.html" },
+    { "source": "/assets/(.*)",                     "destination": "/saint-prex/assets/$1" },
+    { "source": "/",                                "destination": "/saint-prex/index.html" }
   ]
 }
