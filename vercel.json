@@ -1,6 +1,9 @@
 {
   "rewrites": [
-    { "source": "/", "destination": "/chateau-mestral/index.html" },
-    { "source": "/(.*)", "destination": "/chateau-mestral/$1" }
+    { "source": "/saint-prex",        "destination": "/saint-prex/index.html" },
+    { "source": "/saint-prex/(.*)",   "destination": "/saint-prex/$1" },
+    { "source": "/chateau-mestral",   "destination": "/chateau-mestral/index.html" },
+    { "source": "/chateau-mestral/(.*)", "destination": "/chateau-mestral/$1" },
+    { "source": "/",                  "destination": "/saint-prex/index.html" }
   ]
 }
