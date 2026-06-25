@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <!--
+    LIVRABLE 4 — APERÇU SITE DÉDIÉ
+    Route de Morges 29A/29B/29A1 — Saint-Prex, Vaud
+    Barnes Suisse SA — Agence de Morges
+    Dossier M. Daskalopoulos — 26 juin 2026
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aperçu Site Dédié — Saint-Prex — Barnes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --c-navy:     #0A1628;
+      --c-navy-2:   #0F1F38;
+      --c-navy-3:   #152845;
+      --c-gold:     #C9A96E;
+      --c-gold-l:   #E4CFA0;
+      --c-gold-d:   #8A6F45;
+      --c-ivory:    #F5F0E8;
+      --c-ivory-d:  #D8D4CC;
+      --c-anthracite: #2C2C2C;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans:  'Inter', system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body {
+      background: var(--c-ivory);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ── PREVIEW BANNER ────────────────────────────────────── */
+    .preview-banner {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
+      background: var(--c-navy);
+      border-bottom: 1px solid var(--c-gold-d);
+      padding: 10px 32px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px;
+    }
+    .preview-banner-left {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .preview-dot {
+      width: 8px; height: 8px;
+      background: var(--c-gold); border-radius: 50%;
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(1.4); }
+    }
+    .preview-label {
+      font-family: var(--font-sans);
+      font-size: 10px; letter-spacing: 0.28em;
+      text-transform: uppercase; color: var(--c-gold);
+    }
+    .preview-back {
+      font-family: var(--font-sans);
+      font-size: 10px; letter-spacing: 0.22em;
+      text-transform: uppercase; color: rgba(245,240,232,0.45);
+      text-decoration: none;
+      display: flex; align-items: center; gap: 8px;
+      transition: color 0.2s;
+    }
+    .preview-back:hover { color: var(--c-gold); }
+    .preview-back::before { content: '←'; }
+
+    /* ── SITE NAV (simulated) ───────────────────────────────── */
+    .site-nav {
+      position: sticky; top: 37px; z-index: 100;
+      background: rgba(10,22,40,0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,169,110,0.15);
+      padding: 0 64px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+    }
+    .nav-logo img {
+      height: 28px; width: auto;
+      filter: brightness(0) invert(1);
+    }
+    .nav-links {
+      display: flex; gap: 40px; list-style: none;
+    }
+    .nav-links a {
+      font-size: 11px; letter-spacing: 0.2em;
+      text-transform: uppercase; color: rgba(245,240,232,0.55);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--c-gold); }
+    .nav-cta {
+      font-family: var(--font-sans);
+      font-size: 10px; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--c-navy);
+      background: var(--c-gold);
+      border: none; cursor: pointer;
+      padding: 10px 24px;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--c-gold-l); }
+
+    /* ── HERO ───────────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      height: 100svh; min-height: 600px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 120%, rgba(10,22,40,0.6) 0%, transparent 70%),
+        linear-gradient(to bottom, rgba(10,22,40,0.35) 0%, rgba(10,22,40,0.15) 40%, rgba(10,22,40,0.5) 100%),
+        linear-gradient(160deg,
+          #0D2240 0%,
+          #1A3A5C 20%,
+          #2A5F7A 38%,
+          #1E4A68 52%,
+          #3C7A8A 62%,
+          #4A8FA0 72%,
+          #2A6080 85%,
+          #0D2240 100%
+        );
+      transform: scale(1.05);
+    }
+    /* Lake shimmer animation */
+    .hero-bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        repeating-linear-gradient(
+          175deg,
+          transparent 0px,
+          transparent 18px,
+          rgba(255,255,255,0.018) 18px,
+          rgba(255,255,255,0.018) 20px
+        );
+      animation: shimmer 8s linear infinite;
+    }
+    @keyframes shimmer {
+      0%   { transform: translateX(-4%) translateY(0); }
+      100% { transform: translateX(4%) translateY(-2%); }
+    }
+    /* Mountain silhouette */
+    .hero-mountains {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 35%;
+      background:
+        linear-gradient(to bottom, transparent 0%, rgba(10,22,40,0.7) 100%);
+    }
+    .hero-mountains::before {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0; height: 60%;
+      background: rgba(10,22,40,0.5);
+      clip-path: polygon(0% 100%, 0% 60%, 6% 40%, 12% 50%, 18% 25%, 24% 45%, 30% 30%, 36% 48%, 42% 20%, 50% 42%, 58% 18%, 66% 38%, 72% 28%, 78% 45%, 84% 35%, 90% 50%, 96% 42%, 100% 55%, 100% 100%);
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      text-align: center;
+      padding: 0 32px;
+    }
+    .hero-address {
+      font-family: var(--font-sans);
+      font-size: 10px; letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--c-gold);
+      margin-bottom: 20px;
+      opacity: 0; animation: fadeUp 0.8s 0.3s ease-out forwards;
+    }
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(44px, 6.5vw, 96px);
+      font-weight: 300; line-height: 1.05;
+      color: var(--c-ivory);
+      margin-bottom: 16px;
+      opacity: 0; animation: fadeUp 0.8s 0.5s ease-out forwards;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--c-gold-l);
+      display: block;
+    }
+    .hero-tagline {
+      font-family: var(--font-serif);
+      font-size: clamp(16px, 1.8vw, 22px);
+      font-style: italic; font-weight: 300;
+      color: rgba(245,240,232,0.6);
+      margin-bottom: 56px;
+      opacity: 0; animation: fadeUp 0.8s 0.7s ease-out forwards;
+    }
+    .hero-stats {
+      display: flex; gap: 0; justify-content: center;
+      opacity: 0; animation: fadeUp 0.8s 0.9s ease-out forwards;
+    }
+    .hero-stat {
+      padding: 18px 40px;
+      border: 1px solid rgba(201,169,110,0.25);
+      border-right: none;
+      background: rgba(10,22,40,0.5);
+      backdrop-filter: blur(8px);
+      text-align: center;
+    }
+    .hero-stat:last-child { border-right: 1px solid rgba(201,169,110,0.25); }
+    .hero-stat-val {
+      font-family: var(--font-serif);
+      font-size: 26px; font-weight: 300;
+      color: var(--c-gold); display: block;
+      line-height: 1; margin-bottom: 6px;
+    }
+    .hero-stat-lbl {
+      font-size: 9px; letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.4);
+    }
+    .hero-scroll {
+      position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+      z-index: 2;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      opacity: 0; animation: fadeIn 1s 1.4s ease-out forwards;
+    }
+    .hero-scroll-line {
+      width: 1px; height: 48px;
+      background: linear-gradient(to bottom, var(--c-gold), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.6; transform: scaleY(1); }
+      50%       { opacity: 1; transform: scaleY(1.1); }
+    }
+    .hero-scroll span {
+      font-size: 9px; letter-spacing: 0.25em;
+      text-transform: uppercase; color: rgba(201,169,110,0.6);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* ── SECTION 1 — CHIFFRES CLÉS ─────────────────────────── */
+    .section-figures {
+      background: var(--c-navy);
+      padding: 120px 64px;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+    .section-num {
+      font-size: 10px; letter-spacing: 0.3em;
+      text-transform: uppercase; color: var(--c-gold-d);
+      display: block; margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 3.5vw, 52px);
+      font-weight: 300; color: var(--c-ivory);
+      line-height: 1.1; margin-bottom: 16px;
+    }
+    .section-title em { font-style: italic; color: var(--c-gold-l); }
+    .section-intro {
+      font-family: var(--font-serif);
+      font-size: 18px; font-style: italic; font-weight: 300;
+      color: rgba(245,240,232,0.45);
+      max-width: 520px; margin: 0 auto;
+    }
+
+    .figures-grid {
+      max-width: 1080px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+    }
+    .figure-card {
+      background: var(--c-navy-2);
+      border: 1px solid rgba(201,169,110,0.1);
+      padding: 48px 32px;
+      text-align: center;
+      position: relative; overflow: hidden;
+      transition: background 0.3s, border-color 0.3s;
+      opacity: 0; transform: translateY(32px);
+      transition: background 0.3s, border-color 0.3s, opacity 0.7s, transform 0.7s;
+    }
+    .figure-card.visible {
+      opacity: 1; transform: translateY(0);
+    }
+    .figure-card:hover {
+      background: var(--c-navy-3);
+      border-color: rgba(201,169,110,0.28);
+    }
+    .figure-card::before {
+      content: '';
+      position: absolute; bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 0; height: 2px;
+      background: var(--c-gold);
+      transition: width 0.4s cubic-bezier(0.22,1,0.36,1);
+    }
+    .figure-card:hover::before { width: 100%; }
+    .figure-icon {
+      width: 40px; height: 40px;
+      margin: 0 auto 24px;
+      opacity: 0.55;
+    }
+    .figure-icon svg { width: 100%; height: 100%; }
+    .figure-val {
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 2.8vw, 40px);
+      font-weight: 300; color: var(--c-gold);
+      display: block; line-height: 1;
+      margin-bottom: 10px;
+    }
+    .figure-lbl {
+      font-size: 10px; letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.4);
+      display: block; margin-bottom: 16px;
+    }
+    .figure-desc {
+      font-family: var(--font-serif);
+      font-size: 14px; font-style: italic; font-weight: 300;
+      color: rgba(245,240,232,0.35);
+      line-height: 1.6;
+    }
+
+    /* ── SECTION 2 — PROPRIÉTÉ ──────────────────────────────── */
+    .section-property {
+      background: var(--c-ivory);
+      padding: 120px 64px;
+    }
+    .property-layout {
+      max-width: 1080px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .property-visual {
+      position: relative;
+    }
+    .property-main-img {
+      width: 100%; aspect-ratio: 4/3;
+      background:
+        linear-gradient(160deg,
+          #1A3A5C 0%, #2A5F7A 35%,
+          #3C7A8A 55%, #2A6080 75%,
+          #1A3A5C 100%
+        );
+      position: relative; overflow: hidden;
+    }
+    .property-main-img::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        repeating-linear-gradient(
+          172deg,
+          transparent 0px, transparent 24px,
+          rgba(255,255,255,0.025) 24px, rgba(255,255,255,0.025) 26px
+        );
+    }
+    .property-main-img::after {
+      content: 'Vue lac — Leman';
+      position: absolute; bottom: 20px; right: 20px;
+      font-family: var(--font-serif);
+      font-size: 11px; font-style: italic;
+      color: rgba(245,240,232,0.5);
+      letter-spacing: 0.08em;
+    }
+    .property-img-label {
+      position: absolute; top: 20px; left: 20px;
+      background: rgba(10,22,40,0.7);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(201,169,110,0.2);
+      padding: 6px 14px;
+      font-size: 9px; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--c-gold);
+    }
+    .property-thumbnails {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+      margin-top: 4px;
+    }
+    .thumb {
+      aspect-ratio: 4/3;
+      position: relative; overflow: hidden;
+    }
+    .thumb:nth-child(1) {
+      background: linear-gradient(145deg, #1E3A2F 0%, #2D5E42 50%, #1A3028 100%);
+    }
+    .thumb:nth-child(2) {
+      background: linear-gradient(145deg, #2A2A1E 0%, #4A4328 50%, #3A3220 100%);
+    }
+    .thumb:nth-child(3) {
+      background: linear-gradient(145deg, #1E2A3A 0%, #2A3E5A 50%, #1A2838 100%);
+    }
+    .thumb::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: rgba(10,22,40,0.2);
+      transition: background 0.25s;
+    }
+    .thumb:hover::after { background: rgba(10,22,40,0); }
+    .photo-coming {
+      position: absolute; inset: 0; z-index: 2;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .photo-coming span {
+      font-family: var(--font-serif);
+      font-size: 9px; font-style: italic;
+      color: rgba(245,240,232,0.35);
+      letter-spacing: 0.1em;
+    }
+
+    .property-text {
+      padding-top: 8px;
+    }
+    .property-text .section-num { text-align: left; }
+    .property-text .section-title { text-align: left; font-size: clamp(28px, 2.8vw, 44px); margin-bottom: 24px; }
+    .property-desc {
+      font-family: var(--font-serif);
+      font-size: 18px; font-style: italic; font-weight: 300;
+      color: rgba(44,44,44,0.55);
+      line-height: 1.7; margin-bottom: 40px;
+    }
+    .property-specs {
+      border-top: 1px solid rgba(201,169,110,0.2);
+    }
+    .spec-row {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(201,169,110,0.12);
+    }
+    .spec-key {
+      font-size: 11px; letter-spacing: 0.18em;
+      text-transform: uppercase; color: rgba(44,44,44,0.4);
+    }
+    .spec-val {
+      font-family: var(--font-serif);
+      font-size: 18px; font-weight: 400;
+      color: var(--c-anthracite);
+    }
+    .spec-val strong { color: var(--c-navy); font-weight: 500; }
+
+    /* ── SECTION 3 — PROCHAINES ÉTAPES ─────────────────────── */
+    .section-steps {
+      background: var(--c-navy-2);
+      padding: 120px 64px;
+    }
+    .steps-grid {
+      max-width: 1080px; margin: 80px auto 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .step-card {
+      background: var(--c-navy);
+      border: 1px solid rgba(201,169,110,0.1);
+      padding: 48px 36px;
+      position: relative;
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.7s, transform 0.7s, background 0.25s, border-color 0.25s;
+    }
+    .step-card.visible {
+      opacity: 1; transform: translateY(0);
+    }
+    .step-card:nth-child(2) { transition-delay: 0.12s; }
+    .step-card:nth-child(3) { transition-delay: 0.24s; }
+    .step-card:hover {
+      background: var(--c-navy-3);
+      border-color: rgba(201,169,110,0.25);
+    }
+    .step-num {
+      font-family: var(--font-serif);
+      font-size: 64px; font-weight: 300;
+      color: rgba(201,169,110,0.08);
+      line-height: 1; margin-bottom: 24px;
+      display: block;
+    }
+    .step-period {
+      font-size: 9px; letter-spacing: 0.3em;
+      text-transform: uppercase; color: var(--c-gold);
+      display: block; margin-bottom: 12px;
+    }
+    .step-title {
+      font-family: var(--font-serif);
+      font-size: 22px; font-weight: 400;
+      color: var(--c-ivory); line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .step-desc {
+      font-size: 13px; color: rgba(245,240,232,0.45);
+      line-height: 1.7;
+    }
+    .step-tag {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 5px 14px;
+      border: 1px solid rgba(201,169,110,0.2);
+      font-size: 9px; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--c-gold-d);
+    }
+    .step-card.active-step {
+      border-color: rgba(201,169,110,0.35);
+    }
+    .step-card.active-step::before {
+      content: '';
+      position: absolute; top: 0; left: 0;
+      width: 3px; height: 100%;
+      background: var(--c-gold);
+    }
+
+    /* ── SECTION 4 — CONTACT / CTA ──────────────────────────── */
+    .section-contact {
+      background: var(--c-ivory);
+      padding: 120px 64px;
+    }
+    .contact-inner {
+      max-width: 840px; margin: 0 auto;
+      text-align: center;
+    }
+    .contact-inner .section-num { margin-bottom: 16px; }
+    .contact-inner .section-title {
+      color: var(--c-navy); text-align: center;
+      margin-bottom: 16px;
+    }
+    .contact-inner .section-intro {
+      color: rgba(44,44,44,0.5);
+      margin-bottom: 56px;
+    }
+    .contact-card {
+      background: var(--c-navy);
+      padding: 56px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 48px;
+      align-items: center;
+      text-align: left;
+    }
+    .contact-advisor {
+      display: flex; gap: 24px; align-items: center;
+    }
+    .advisor-avatar {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: var(--c-navy-3);
+      border: 2px solid rgba(201,169,110,0.3);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .advisor-avatar span {
+      font-family: var(--font-serif);
+      font-size: 22px; font-weight: 300;
+      color: var(--c-gold); letter-spacing: 0.05em;
+    }
+    .advisor-name {
+      font-family: var(--font-serif);
+      font-size: 22px; font-weight: 400;
+      color: var(--c-ivory); display: block;
+      margin-bottom: 6px;
+    }
+    .advisor-role {
+      font-size: 10px; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--c-gold-d);
+      display: block; margin-bottom: 12px;
+    }
+    .advisor-contact {
+      font-size: 13px; color: rgba(245,240,232,0.5);
+      line-height: 1.8;
+    }
+    .contact-cta-btn {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 10px; letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--c-navy);
+      background: var(--c-gold);
+      padding: 16px 32px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.2s;
+      border: none; cursor: pointer;
+    }
+    .contact-cta-btn:hover { background: var(--c-gold-l); }
+    .contact-note {
+      margin-top: 32px;
+      font-family: var(--font-serif);
+      font-size: 14px; font-style: italic;
+      color: rgba(44,44,44,0.35);
+      text-align: center;
+    }
+
+    /* ── FOOTER (simulated) ─────────────────────────────────── */
+    .site-footer {
+      background: var(--c-navy);
+      border-top: 1px solid rgba(201,169,110,0.12);
+      padding: 32px 64px;
+      display: flex; align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap; gap: 16px;
+    }
+    .site-footer img {
+      height: 24px; filter: brightness(0) invert(1); opacity: 0.5;
+    }
+    .site-footer-links {
+      display: flex; gap: 32px; list-style: none;
+    }
+    .site-footer-links a {
+      font-size: 10px; letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.25);
+      text-decoration: none;
+    }
+    .site-footer p {
+      font-size: 10px; color: rgba(245,240,232,0.2);
+    }
+
+    /* ── WATERMARK ──────────────────────────────────────────── */
+    .watermark-strip {
+      background: var(--c-navy);
+      border-top: 1px solid rgba(201,169,110,0.08);
+      padding: 16px 64px;
+      display: flex; align-items: center; justify-content: center; gap: 16px;
+    }
+    .watermark-strip p {
+      font-size: 10px; letter-spacing: 0.15em;
+      color: rgba(245,240,232,0.15);
+      text-transform: uppercase;
+    }
+    .watermark-strip span {
+      color: rgba(201,169,110,0.3);
+    }
+
+    /* ── RESPONSIVE ─────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .figures-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .property-layout { grid-template-columns: 1fr; gap: 48px; }
+    }
+    @media (max-width: 768px) {
+      .preview-banner { padding: 10px 20px; }
+      .site-nav { padding: 0 24px; height: 60px; }
+      .nav-links { display: none; }
+      .section-figures,
+      .section-property,
+      .section-steps,
+      .section-contact { padding: 80px 24px; }
+      .figures-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps-grid { grid-template-columns: 1fr; }
+      .contact-card {
+        grid-template-columns: 1fr;
+        padding: 36px 28px;
+      }
+      .hero-stats { flex-direction: column; gap: 0; align-items: center; }
+      .hero-stat { border-right: 1px solid rgba(201,169,110,0.25); width: 100%; max-width: 260px; }
+      .hero-stat:last-child { border-bottom: 1px solid rgba(201,169,110,0.25); }
+      .site-footer { padding: 24px; flex-direction: column; text-align: center; }
+      .site-footer-links { display: none; }
+      .watermark-strip { padding: 16px 24px; }
+    }
+    @media (max-width: 480px) {
+      .figures-grid { grid-template-columns: 1fr; }
+      .figure-card { padding: 36px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PREVIEW BANNER -->
+  <div class="preview-banner">
+    <div class="preview-banner-left">
+      <div class="preview-dot"></div>
+      <span class="preview-label">Aperçu du site dédié — Mise en ligne prévue mi-juillet 2026</span>
+    </div>
+    <a class="preview-back" href="index.html">Retour au dossier</a>
+  </div>
+
+  <!-- SIMULATED SITE NAV -->
+  <nav class="site-nav">
+    <div class="nav-logo">
+      <img src="assets/img/barnes-logo.jpg" alt="Barnes International Realty">
+    </div>
+    <ul class="nav-links">
+      <li><a href="#figures">Le Domaine</a></li>
+      <li><a href="#property">La Propriété</a></li>
+      <li><a href="#steps">Calendrier</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-cta">Demander l'accès</button>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-mountains"></div>
+
+    <div class="hero-content">
+      <p class="hero-address">Route de Morges 29A/29B/29A1 &nbsp;·&nbsp; Saint-Prex, Canton de Vaud</p>
+      <h1 class="hero-title">
+        Domaine privé
+        <em>pieds dans l'eau</em>
+      </h1>
+      <p class="hero-tagline">Un domaine d'exception face au Léman et aux Alpes</p>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-val">10'458 m²</span>
+          <span class="hero-stat-lbl">Domaine total</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-val">761 m²</span>
+          <span class="hero-stat-lbl">Surface habitable</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-val">CHF 35M</span>
+          <span class="hero-stat-lbl">Prix indicatif</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-val">Accès direct</span>
+          <span class="hero-stat-lbl">Lac Léman</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-scroll">
+      <div class="hero-scroll-line"></div>
+      <span>Découvrir</span>
+    </div>
+  </section>
+
+  <!-- ── SECTION 1 — CHIFFRES CLÉS ── -->
+  <section class="section-figures" id="figures">
+    <div class="section-header">
+      <span class="section-num">01 — Le Domaine en Chiffres</span>
+      <h2 class="section-title">Un patrimoine <em>hors norme</em></h2>
+      <p class="section-intro">Trois parcelles réunies en un domaine cohérent, directement sur les rives du Léman</p>
+    </div>
+
+    <div class="figures-grid">
+      <div class="figure-card">
+        <div class="figure-icon">
+          <svg viewBox="0 0 40 40" fill="none" stroke="#C9A96E" stroke-width="1.2">
+            <rect x="4" y="4" width="32" height="32" rx="1"/>
+            <path d="M4 20 L36 20 M20 4 L20 36"/>
+            <path d="M8 8 L32 8 M8 32 L32 32" opacity="0.4"/>
+          </svg>
+        </div>
+        <span class="figure-val">10'458 m²</span>
+        <span class="figure-lbl">Domaine total</span>
+        <p class="figure-desc">Trois parcelles réunies<br>au bord du lac Léman</p>
+      </div>
+
+      <div class="figure-card">
+        <div class="figure-icon">
+          <svg viewBox="0 0 40 40" fill="none" stroke="#C9A96E" stroke-width="1.2">
+            <path d="M6 34 L6 16 L20 6 L34 16 L34 34 Z"/>
+            <path d="M14 34 L14 24 L26 24 L26 34"/>
+            <path d="M16 18 L24 18 M20 14 L20 18"/>
+          </svg>
+        </div>
+        <span class="figure-val">761 m²</span>
+        <span class="figure-lbl">Surface habitable</span>
+        <p class="figure-desc">Villa principale + villa<br>de gardien + dépendances</p>
+      </div>
+
+      <div class="figure-card">
+        <div class="figure-icon">
+          <svg viewBox="0 0 40 40" fill="none" stroke="#C9A96E" stroke-width="1.2">
+            <circle cx="20" cy="20" r="14"/>
+            <path d="M20 10 L20 20 L28 20"/>
+            <path d="M20 6 L20 4 M34 20 L36 20 M20 34 L20 36 M6 20 L4 20" opacity="0.4"/>
+          </svg>
+        </div>
+        <span class="figure-val">2015</span>
+        <span class="figure-lbl">Construction</span>
+        <p class="figure-desc">Bâti contemporain de<br>haute qualité architecturale</p>
+      </div>
+
+      <div class="figure-card">
+        <div class="figure-icon">
+          <svg viewBox="0 0 40 40" fill="none" stroke="#C9A96E" stroke-width="1.2">
+            <path d="M4 28 Q10 22 16 26 Q22 30 28 22 Q34 14 36 16"/>
+            <path d="M4 32 Q12 26 20 30 Q28 34 36 26" opacity="0.5"/>
+            <path d="M4 22 L4 36 L36 36" stroke-opacity="0.4"/>
+          </svg>
+        </div>
+        <span class="figure-val">Pieds<br>dans l'eau</span>
+        <span class="figure-lbl">Accès lac direct</span>
+        <p class="figure-desc">Berges privées avec<br>accès au Léman</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SECTION 2 — LA PROPRIÉTÉ ── -->
+  <section class="section-property" id="property">
+    <div class="property-layout">
+      <div class="property-visual">
+        <div class="property-main-img">
+          <div class="property-img-label">Lac Léman · Vue propriété</div>
+        </div>
+        <div class="property-thumbnails">
+          <div class="thumb">
+            <div class="photo-coming"><span>Jardin</span></div>
+          </div>
+          <div class="thumb">
+            <div class="photo-coming"><span>Villa principale</span></div>
+          </div>
+          <div class="thumb">
+            <div class="photo-coming"><span>Berges privées</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="property-text">
+        <span class="section-num">02 — La Propriété</span>
+        <h2 class="section-title">Une <em>rareté absolue</em><br>sur le Léman</h2>
+        <p class="property-desc">
+          Propriété d'exception directement sur les rives du lac Léman, offrant une intimité totale, des vues panoramiques sur les Alpes et un accès privé aux berges.
+        </p>
+        <div class="property-specs">
+          <div class="spec-row">
+            <span class="spec-key">Localisation</span>
+            <span class="spec-val"><strong>Saint-Prex</strong>, Canton de Vaud</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Parcelles</span>
+            <span class="spec-val">3 parcelles <strong>réunies</strong></span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Habitations</span>
+            <span class="spec-val">Villa principale + <strong>villa gardien</strong></span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Piscine</span>
+            <span class="spec-val"><strong>Intérieure</strong> + jacuzzi</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Garage</span>
+            <span class="spec-val"><strong>16 places</strong> couvertes</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Situation</span>
+            <span class="spec-val">Accès <strong>pieds dans l'eau</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SECTION 3 — PROCHAINES ÉTAPES ── -->
+  <section class="section-steps" id="steps">
+    <div class="section-header">
+      <span class="section-num" style="color:var(--c-gold-d);">03 — Calendrier</span>
+      <h2 class="section-title" style="color:var(--c-ivory);">Prochaines <em>étapes</em></h2>
+      <p class="section-intro">Un calendrier de commercialisation structuré pour maximiser la visibilité et attirer l'acquéreur idéal</p>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step-card active-step">
+        <span class="step-num">01</span>
+        <span class="step-period">Juillet 2026 — Semaine du 7</span>
+        <h3 class="step-title">Shooting<br>Zacharie Maille</h3>
+        <p class="step-desc">
+          Reportage photo et vidéo exclusif par Zacharie Maille, photographe d'architecture reconnu. Prises de vue intérieures, extérieures et aériennes par drone au lever du soleil.
+        </p>
+        <span class="step-tag">En préparation</span>
+      </div>
+
+      <div class="step-card">
+        <span class="step-num">02</span>
+        <span class="step-period">Mi-Juillet 2026</span>
+        <h3 class="step-title">Mise en ligne<br>du site dédié</h3>
+        <p class="step-desc">
+          Lancement du site dédié à la propriété sur domaine exclusif Barnes. Galerie immersive, plan interactif, demande de visite privée. Accès sur invitation uniquement.
+        </p>
+        <span class="step-tag">Ce site — bientôt en ligne</span>
+      </div>
+
+      <div class="step-card">
+        <span class="step-num">03</span>
+        <span class="step-period">Août — Septembre 2026</span>
+        <h3 class="step-title">Phase<br>off-market</h3>
+        <p class="step-desc">
+          Présentation confidentielle aux acquéreurs pré-qualifiés du réseau Barnes Suisse et international. Visites privées sur rendez-vous. Discrétion totale garantie.
+        </p>
+        <span class="step-tag">Confidentiel</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SECTION 4 — CONTACT ── -->
+  <section class="section-contact" id="contact">
+    <div class="contact-inner">
+      <span class="section-num">04 — Votre Conseiller</span>
+      <h2 class="section-title" style="color:var(--c-navy);">Demander <em>une visite privée</em></h2>
+      <p class="section-intro">Cette propriété est présentée en exclusivité par Barnes Suisse SA, Agence de Morges</p>
+
+      <div class="contact-card">
+        <div class="contact-advisor">
+          <div class="advisor-avatar">
+            <span>PB</span>
+          </div>
+          <div>
+            <span class="advisor-name">Pierrick Beutler de Morais</span>
+            <span class="advisor-role">Conseiller Prestige · Barnes Suisse SA</span>
+            <div class="advisor-contact">
+              Barnes Suisse SA — Agence de Morges<br>
+              Propriétés de prestige · Canton de Vaud
+            </div>
+          </div>
+        </div>
+        <a class="contact-cta-btn" href="#">Demander l'accès</a>
+      </div>
+
+      <p class="contact-note">Visite privée sur rendez-vous uniquement · Réservé aux acquéreurs qualifiés</p>
+    </div>
+  </section>
+
+  <!-- SIMULATED FOOTER -->
+  <footer class="site-footer">
+    <img src="assets/img/barnes-logo.jpg" alt="Barnes International Realty">
+    <ul class="site-footer-links">
+      <li><a href="#">Confidentialité</a></li>
+      <li><a href="#">Mentions légales</a></li>
+      <li><a href="#">Barnes Suisse</a></li>
+    </ul>
+    <p>© 2026 Barnes Suisse SA</p>
+  </footer>
+
+  <div class="watermark-strip">
+    <p>Document strictement confidentiel</p>
+    <span>·</span>
+    <p>Usage interne et présentation cliente uniquement</p>
+    <span>·</span>
+    <p>Barnes Suisse SA — Agence de Morges · Pierrick Beutler de Morais</p>
+  </div>
+
+  <script>
+    // IntersectionObserver — reveal on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.figure-card, .step-card').forEach((el, i) => {
+      el.style.transitionDelay = (i % 4) * 0.1 + 's';
+      observer.observe(el);
+    });
+
+    // Sticky nav background on scroll
+    const nav = document.querySelector('.site-nav');
+    window.addEventListener('scroll', () => {
+      const scrolled = window.scrollY > 80;
+      nav.style.background = scrolled
+        ? 'rgba(10,22,40,0.98)'
+        : 'rgba(10,22,40,0.96)';
+    }, { passive: true });
+  </script>
+</body>
+</html>

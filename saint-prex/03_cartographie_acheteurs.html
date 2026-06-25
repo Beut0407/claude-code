@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <!--
+    LIVRABLE 03 — CARTOGRAPHIE DES ACQUÉREURS
+    Saint-Prex · Barnes Suisse SA
+    CDN : Google Fonts + Chart.js 4.4.x (bubble chart)
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cartographie Acquéreurs — Saint-Prex — Barnes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js" defer></script>
+  <style>
+    :root{
+      --c-navy:#0A1628;--c-navy-2:#0F1F38;--c-navy-3:#152845;
+      --c-gold:#C9A96E;--c-gold-l:#E4CFA0;--c-gold-d:#8A6F45;
+      --c-ivory:#F5F0E8;--c-ivory-d:#C8C3B8;
+      --font-serif:'Cormorant Garamond',Georgia,serif;
+      --font-sans:'Inter',system-ui,sans-serif;
+      --ease:cubic-bezier(.22,1,.36,1);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{font-size:16px;scroll-behavior:smooth;}
+    body{background:var(--c-navy);font-family:var(--font-sans);-webkit-font-smoothing:antialiased;color:var(--c-ivory);}
+
+    nav{display:flex;align-items:center;justify-content:space-between;padding:0 clamp(24px,4vw,64px);height:64px;background:rgba(10,22,40,0.96);border-bottom:1px solid rgba(201,169,110,0.15);position:sticky;top:0;z-index:100;}
+    nav img{height:30px;filter:brightness(0) invert(1);}
+    .nav-back{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--c-gold-d);}
+
+    .page-wrap{max-width:1280px;margin:0 auto;padding:clamp(48px,6vh,80px) clamp(32px,5vw,72px);}
+    .eyebrow{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--c-gold);display:block;margin-bottom:16px;}
+    h1{font-family:var(--font-serif);font-weight:300;font-size:clamp(36px,4.5vw,62px);color:var(--c-ivory);line-height:1.08;margin-bottom:16px;}
+    .intro{font-size:15px;color:rgba(245,240,232,0.5);line-height:1.75;max-width:64ch;}
+    .gold-line{width:40px;height:2px;background:var(--c-gold);margin:20px 0 32px;}
+
+    /* MATRIX LAYOUT */
+    .matrix-layout{
+      display:grid;grid-template-columns:1fr 400px;
+      gap:clamp(24px,3vw,48px);align-items:start;
+      margin-top:48px;
+    }
+
+    /* BUBBLE CHART */
+    .chart-box{
+      background:var(--c-navy-2);
+      border:1px solid rgba(201,169,110,0.1);
+      padding:32px;
+      position:relative;
+    }
+    .chart-title{
+      font-size:10px;letter-spacing:.22em;text-transform:uppercase;
+      color:var(--c-gold-d);margin-bottom:24px;
+    }
+    .chart-canvas-wrap{position:relative;width:100%;aspect-ratio:1/1;}
+    .chart-legend{
+      display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:24px;
+      padding-top:20px;border-top:1px solid rgba(201,169,110,0.1);
+    }
+    .legend-item{display:flex;align-items:center;gap:8px;cursor:pointer;}
+    .legend-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+    .legend-label{font-size:12px;color:rgba(245,240,232,0.6);}
+
+    /* AXIS LABELS */
+    .axis-label-x{
+      font-size:10px;letter-spacing:.15em;text-transform:uppercase;
+      color:rgba(245,240,232,0.3);text-align:center;margin-top:8px;
+    }
+
+    /* PROFILE CARDS */
+    .profiles{display:flex;flex-direction:column;gap:2px;}
+    .profile-card{
+      background:var(--c-navy-2);
+      border:1px solid transparent;
+      padding:20px 24px;
+      cursor:pointer;
+      transition:border-color .25s,background .25s;
+    }
+    .profile-card:hover,.profile-card.active{
+      border-color:rgba(201,169,110,0.3);
+      background:var(--c-navy-3);
+    }
+    .profile-header{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+    .profile-color{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+    .profile-name{font-family:var(--font-serif);font-size:18px;font-weight:400;color:var(--c-ivory);}
+    .profile-badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
+    .badge{
+      font-size:9px;letter-spacing:.18em;text-transform:uppercase;
+      padding:4px 10px;border:1px solid rgba(201,169,110,0.2);
+      color:var(--c-gold-d);
+    }
+    .badge.high{border-color:rgba(201,169,110,0.5);color:var(--c-gold);}
+    .profile-detail{display:none;font-size:13px;color:rgba(245,240,232,0.55);line-height:1.7;}
+    .profile-card.active .profile-detail{display:block;}
+    .profile-motivation{
+      font-size:12px;color:rgba(245,240,232,0.4);
+      margin-top:8px;font-style:italic;
+    }
+
+    /* PROBABILITY BAR */
+    .prob-row{display:flex;align-items:center;gap:12px;margin-top:8px;}
+    .prob-label{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:rgba(245,240,232,0.3);width:80px;flex-shrink:0;}
+    .prob-bar{flex:1;height:3px;background:rgba(255,255,255,0.07);position:relative;}
+    .prob-fill{height:100%;background:var(--c-gold);transition:width 1s var(--ease);}
+    .prob-pct{font-size:11px;color:var(--c-gold);width:36px;text-align:right;}
+
+    /* TABLE RECAP */
+    .recap-table-wrap{
+      margin-top:clamp(40px,5vw,64px);
+      background:var(--c-navy-2);
+      border:1px solid rgba(201,169,110,0.1);
+      overflow-x:auto;
+    }
+    .recap-table{width:100%;border-collapse:collapse;}
+    .recap-table th{
+      background:var(--c-navy-3);
+      color:rgba(245,240,232,0.5);
+      font-size:9px;letter-spacing:.22em;text-transform:uppercase;font-weight:400;
+      padding:14px 20px;text-align:left;
+      border-bottom:1px solid rgba(201,169,110,0.12);
+    }
+    .recap-table td{
+      padding:16px 20px;font-size:13.5px;
+      border-bottom:1px solid rgba(255,255,255,0.04);
+      color:rgba(245,240,232,0.7);
+    }
+    .recap-table td:first-child{
+      font-family:var(--font-serif);font-size:16px;color:var(--c-ivory);font-weight:400;
+    }
+    .recap-table tr:last-child td{border-bottom:none;}
+    .recap-table tr:hover td{background:rgba(201,169,110,0.04);}
+    .pct-pill{
+      display:inline-block;padding:3px 10px;
+      font-size:10px;letter-spacing:.12em;font-weight:500;
+    }
+    .pct-high{background:rgba(201,169,110,0.15);color:var(--c-gold);}
+    .pct-med{background:rgba(90,130,100,0.15);color:#7DC990;}
+    .pct-low{background:rgba(100,100,100,0.12);color:var(--c-ivory-d);}
+
+    @media(max-width:1024px){
+      .matrix-layout{grid-template-columns:1fr;}
+    }
+    @media(max-width:768px){
+      .profiles{gap:4px;}
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <img src="assets/img/barnes-logo.jpg" alt="Barnes">
+    <a href="index.html" class="nav-back">← Retour au dossier</a>
+  </nav>
+
+  <div class="page-wrap">
+    <span class="eyebrow">03 — Cartographie des acquéreurs</span>
+    <h1>Matrice des profils<br>prioritaires</h1>
+    <div class="gold-line"></div>
+    <p class="intro">
+      Six profils d'acquéreurs identifiés et qualifiés par l'analyse Barnes. La taille de chaque bulle représente la capacité financière relative ; la position reflète la maturité d'achat (axe X) et la probabilité d'acquisition (axe Y).
+    </p>
+
+    <div class="matrix-layout">
+
+      <!-- BUBBLE CHART -->
+      <div class="chart-box">
+        <p class="chart-title">Matrice probabilité × maturité d'achat — capacité financière (taille)</p>
+        <div class="chart-canvas-wrap">
+          <canvas id="bubbleChart" aria-label="Matrice des acquéreurs — graphique de bulles"></canvas>
+        </div>
+        <p class="axis-label-x">← Achat émotionnel ·················· Achat stratégique →</p>
+        <div class="chart-legend" id="chart-legend"></div>
+      </div>
+
+      <!-- PROFILE CARDS -->
+      <div class="profiles" id="profiles-list">
+
+        <div class="profile-card" data-idx="0">
+          <div class="profile-header">
+            <div class="profile-color" style="background:#C9A96E;"></div>
+            <span class="profile-name">Entrepreneur suisse</span>
+          </div>
+          <div class="profile-badges">
+            <span class="badge high">Probabilité : Élevée</span>
+            <span class="badge">Réseau local</span>
+          </div>
+          <div class="prob-row">
+            <span class="prob-label">Prob.</span>
+            <div class="prob-bar"><div class="prob-fill" style="width:82%;"></div></div>
+            <span class="prob-pct">82%</span>
+          </div>
+          <div class="profile-detail">
+            <p><strong style="color:var(--c-ivory);">Motivation :</strong> Résidence principale ou secondaire de prestige discrète, ancrage territorial suisse, patrimoine familial transmissible.</p>
+            <p class="profile-motivation">Canal prioritaire : réseau conseil Barnes Suisse, notaires, avocats d'affaires, banques privées Vaud–Genève.</p>
+          </div>
+        </div>
+
+        <div class="profile-card" data-idx="1">
+          <div class="profile-header">
+            <div class="profile-color" style="background:#5B8DB8;"></div>
+            <span class="profile-name">Famille internationale en CH</span>
+          </div>
+          <div class="profile-badges">
+            <span class="badge high">Probabilité : Élevée</span>
+            <span class="badge">Barnes Genève / Lausanne</span>
+          </div>
+          <div class="prob-row">
+            <span class="prob-label">Prob.</span>
+            <div class="prob-bar"><div class="prob-fill" style="width:76%;"></div></div>
+            <span class="prob-pct">76%</span>
+          </div>
+          <div class="profile-detail">
+            <p><strong style="color:var(--c-ivory);">Motivation :</strong> Sécurité patrimoniale, qualité de vie lacustre, établissement durable en Suisse pour famille ou entreprise.</p>
+            <p class="profile-motivation">Canal : bureaux Barnes Genève, Lausanne, Zurich. Permis B/C en cours ou établis.</p>
+          </div>
+        </div>
+
+        <div class="profile-card" data-idx="2">
+          <div class="profile-header">
+            <div class="profile-color" style="background:#9B7EA8;"></div>
+            <span class="profile-name">Client français fortuné</span>
+          </div>
+          <div class="profile-badges">
+            <span class="badge">Probabilité : Moyenne–Élevée</span>
+            <span class="badge">Barnes Paris</span>
+          </div>
+          <div class="prob-row">
+            <span class="prob-label">Prob.</span>
+            <div class="prob-bar"><div class="prob-fill" style="width:60%;"></div></div>
+            <span class="prob-pct">60%</span>
+          </div>
+          <div class="profile-detail">
+            <p><strong style="color:var(--c-ivory);">Motivation :</strong> Stabilité suisse, optimisation patrimoniale, lien culturel francophone, résidence de villégiature ou relocalisation.</p>
+            <p class="profile-motivation">Canal : Barnes Paris (HNWI), réseaux patrimoniaux, cabinets fiscaux franco-suisses.</p>
+          </div>
+        </div>
+
+        <div class="profile-card" data-idx="3">
+          <div class="profile-header">
+            <div class="profile-color" style="background:#D4A853;"></div>
+            <span class="profile-name">Client Moyen-Orient</span>
+          </div>
+          <div class="profile-badges">
+            <span class="badge">Probabilité : Moyenne</span>
+            <span class="badge">Barnes International</span>
+          </div>
+          <div class="prob-row">
+            <span class="prob-label">Prob.</span>
+            <div class="prob-bar"><div class="prob-fill" style="width:45%;"></div></div>
+            <span class="prob-pct">45%</span>
+          </div>
+          <div class="profile-detail">
+            <p><strong style="color:var(--c-ivory);">Motivation :</strong> Sécurité patrimoniale, ancrage européen, discrétude suisse, pied-à-terre de prestige en Europe occidentale.</p>
+            <p class="profile-motivation">Canal : Barnes Dubai, Barnes Beyrouth, réseau international. Profil UHNWI Gulf.</p>
+          </div>
+        </div>
+
+        <div class="profile-card" data-idx="4">
+          <div class="profile-header">
+            <div class="profile-color" style="background:#6B8F6B;"></div>
+            <span class="profile-name">Family office</span>
+          </div>
+          <div class="profile-badges">
+            <span class="badge">Probabilité : Moyenne</span>
+            <span class="badge">Réseau privé</span>
+          </div>
+          <div class="prob-row">
+            <span class="prob-label">Prob.</span>
+            <div class="prob-bar"><div class="prob-fill" style="width:48%;"></div></div>
+            <span class="prob-pct">48%</span>
+          </div>
+          <div class="profile-detail">
+            <p><strong style="color:var(--c-ivory);">Motivation :</strong> Diversification patrimoniale tangible, actif de conservation, potentiel locatif ou transmission multigénérationnelle.</p>
+            <p class="profile-motivation">Canal : banques privées partenaires, Banque Dreyfus, gestionnaires de fortune suisses.</p>
+          </div>
+        </div>
+
+        <div class="profile-card" data-idx="5">
+          <div class="profile-header">
+            <div class="profile-color" style="background:#8B7355;"></div>
+            <span class="profile-name">Acheteur émotionnel</span>
+          </div>
+          <div class="profile-badges">
+            <span class="badge">Probabilité : Faible–Moyenne</span>
+            <span class="badge">Off-market ciblé</span>
+          </div>
+          <div class="prob-row">
+            <span class="prob-label">Prob.</span>
+            <div class="prob-bar"><div class="prob-fill" style="width:28%;"></div></div>
+            <span class="prob-pct">28%</span>
+          </div>
+          <div class="profile-detail">
+            <p><strong style="color:var(--c-ivory);">Motivation :</strong> Coup de cœur lacustre, rêve de vie au bord du lac, attachement émotionnel fort au site ou à la région.</p>
+            <p class="profile-motivation">Canal : off-market très ciblé, contacts Barnes locaux, visiteurs qualifiés en recherche active.</p>
+          </div>
+        </div>
+
+      </div><!-- /profiles -->
+    </div><!-- /matrix-layout -->
+
+    <!-- RECAP TABLE -->
+    <div class="recap-table-wrap">
+      <table class="recap-table">
+        <thead>
+          <tr>
+            <th>Profil acquéreur</th>
+            <th>Probabilité</th>
+            <th>Motivation principale</th>
+            <th>Canal Barnes</th>
+            <th>Délai probable</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Entrepreneur suisse</td>
+            <td><span class="pct-pill pct-high">Élevée · 82%</span></td>
+            <td>Prestige discret + ancrage suisse</td>
+            <td>Réseau local CH</td>
+            <td>3–6 mois</td>
+          </tr>
+          <tr>
+            <td>Famille internationale en CH</td>
+            <td><span class="pct-pill pct-high">Élevée · 76%</span></td>
+            <td>Sécurité + qualité de vie</td>
+            <td>Barnes Genève / Lausanne</td>
+            <td>4–7 mois</td>
+          </tr>
+          <tr>
+            <td>Client français fortuné</td>
+            <td><span class="pct-pill pct-med">Moy.-élevée · 60%</span></td>
+            <td>Stabilité suisse + franco.</td>
+            <td>Barnes Paris, réseau patrimonial</td>
+            <td>5–9 mois</td>
+          </tr>
+          <tr>
+            <td>Client Moyen-Orient</td>
+            <td><span class="pct-pill pct-med">Moyenne · 45%</span></td>
+            <td>Sécurité + ancrage européen</td>
+            <td>Barnes International</td>
+            <td>6–12 mois</td>
+          </tr>
+          <tr>
+            <td>Family office</td>
+            <td><span class="pct-pill pct-med">Moyenne · 48%</span></td>
+            <td>Conservation patrimoniale</td>
+            <td>Réseau privé, banque</td>
+            <td>6–12 mois</td>
+          </tr>
+          <tr>
+            <td>Acheteur émotionnel</td>
+            <td><span class="pct-pill pct-low">Faible · 28%</span></td>
+            <td>Coup de cœur lacustre</td>
+            <td>Off-market ciblé</td>
+            <td>Variable</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p style="font-size:11px;color:rgba(245,240,232,0.25);margin-top:16px;font-style:italic;">
+      Analyse probabiliste Barnes Suisse SA — basée sur les transactions comparables sur l'arc lémanique vaudois et la connaissance du marché UHNWI. Valeurs indicatives, non contractuelles.
+    </p>
+
+  </div><!-- /page-wrap -->
+
+  <footer style="padding:24px clamp(32px,5vw,80px);display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(201,169,110,0.12);flex-wrap:wrap;gap:12px;">
+    <img src="assets/img/barnes-logo.jpg" alt="Barnes" style="height:26px;filter:brightness(0) invert(1);">
+    <p style="font-size:11px;color:rgba(245,240,232,0.25);">Document confidentiel · Barnes Suisse SA · Rendez-vous 26 juin 2026</p>
+    <a href="index.html" style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--c-gold-d);">← Retour</a>
+  </footer>
+
+  <script>
+    /* ── PROFILE CARDS INTERACTION ── */
+    const cards = document.querySelectorAll('.profile-card');
+    cards.forEach((card, i) => {
+      card.addEventListener('click', () => {
+        const wasActive = card.classList.contains('active');
+        cards.forEach(c => c.classList.remove('active'));
+        if (!wasActive) {
+          card.classList.add('active');
+          highlightBubble(i);
+        } else {
+          clearHighlight();
+        }
+      });
+    });
+
+    /* ── BUBBLE CHART ── */
+    const profileData = [
+      { label:'Entrepreneur suisse',       x:70, y:82, r:28, color:'rgba(201,169,110,0.85)', border:'#C9A96E' },
+      { label:'Famille internationale CH',  x:60, y:76, r:32, color:'rgba(91,141,184,0.85)',  border:'#5B8DB8' },
+      { label:'Client français fortuné',    x:48, y:60, r:22, color:'rgba(155,126,168,0.85)', border:'#9B7EA8' },
+      { label:'Client Moyen-Orient',        x:34, y:45, r:25, color:'rgba(212,168,83,0.75)',  border:'#D4A853' },
+      { label:'Family office',              x:54, y:48, r:18, color:'rgba(107,143,107,0.8)',  border:'#6B8F6B' },
+      { label:'Acheteur émotionnel',        x:22, y:28, r:14, color:'rgba(139,115,85,0.7)',   border:'#8B7355' },
+    ];
+
+    let chart;
+
+    function buildChart() {
+      const ctx = document.getElementById('bubbleChart');
+      if (!ctx || typeof Chart === 'undefined') {
+        setTimeout(buildChart, 200);
+        return;
+      }
+
+      chart = new Chart(ctx, {
+        type: 'bubble',
+        data: {
+          datasets: profileData.map((p, i) => ({
+            label: p.label,
+            data: [{ x: p.x, y: p.y, r: p.r }],
+            backgroundColor: p.color,
+            borderColor: p.border,
+            borderWidth: 1.5,
+            hoverBackgroundColor: p.color.replace('0.85','1').replace('0.8','1').replace('0.75','1').replace('0.7','1'),
+            hoverBorderWidth: 2.5,
+          }))
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: true,
+          animation: { duration: 800, easing: 'easeOutQuart' },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: 'rgba(10,22,40,0.95)',
+              borderColor: 'rgba(201,169,110,0.3)',
+              borderWidth: 1,
+              titleFont: { family: "'Inter'", size: 11, weight: '500' },
+              bodyFont: { family: "'Inter'", size: 12 },
+              titleColor: '#C9A96E',
+              bodyColor: 'rgba(245,240,232,0.75)',
+              padding: 14,
+              callbacks: {
+                title: (items) => profileData[items[0].datasetIndex].label,
+                label: (item) => [
+                  `Probabilité : ${item.raw.y}%`,
+                  `Maturité : ${item.raw.x}/100`,
+                  `Capacité relative : ${Math.round(item.raw.r/32*100)}%`,
+                ],
+              }
+            }
+          },
+          scales: {
+            x: {
+              min: 0, max: 100,
+              title: { display: false },
+              grid: { color: 'rgba(255,255,255,0.05)', lineWidth: 1 },
+              ticks: {
+                color: 'rgba(245,240,232,0.25)',
+                font: { family:"'Inter'", size: 10 },
+                callback: (v) => v === 0 ? 'Émot.' : v === 100 ? 'Stratég.' : v,
+              },
+              border: { color: 'rgba(255,255,255,0.06)' }
+            },
+            y: {
+              min: 0, max: 100,
+              title: {
+                display: true,
+                text: 'Probabilité (%)',
+                color: 'rgba(245,240,232,0.25)',
+                font: { family:"'Inter'", size: 10 }
+              },
+              grid: { color: 'rgba(255,255,255,0.05)' },
+              ticks: {
+                color: 'rgba(245,240,232,0.25)',
+                font: { family:"'Inter'", size: 10 },
+                callback: (v) => v + '%',
+              },
+              border: { color: 'rgba(255,255,255,0.06)' }
+            }
+          },
+          onClick: (e, elements) => {
+            if (elements.length > 0) {
+              const idx = elements[0].datasetIndex;
+              const card = document.querySelectorAll('.profile-card')[idx];
+              cards.forEach(c => c.classList.remove('active'));
+              card.classList.add('active');
+              card.scrollIntoView({ behavior:'smooth', block:'nearest' });
+            }
+          }
+        }
+      });
+
+      // Build legend
+      const legend = document.getElementById('chart-legend');
+      profileData.forEach((p,i) => {
+        const item = document.createElement('div');
+        item.className = 'legend-item';
+        item.innerHTML = `<div class="legend-dot" style="background:${p.color};"></div><span class="legend-label">${p.label}</span>`;
+        item.addEventListener('click', () => {
+          cards.forEach(c => c.classList.remove('active'));
+          cards[i].classList.add('active');
+          highlightBubble(i);
+        });
+        legend.appendChild(item);
+      });
+    }
+
+    function highlightBubble(activeIdx) {
+      if (!chart) return;
+      chart.data.datasets.forEach((ds, i) => {
+        ds.borderWidth = i === activeIdx ? 3 : 1;
+        ds.backgroundColor = i === activeIdx
+          ? profileData[i].color.replace(/0\.\d+\)/, '1)')
+          : profileData[i].color.replace(/0\.\d+\)/, '0.3)');
+      });
+      chart.update('active');
+    }
+
+    function clearHighlight() {
+      if (!chart) return;
+      chart.data.datasets.forEach((ds, i) => {
+        ds.borderWidth = 1.5;
+        ds.backgroundColor = profileData[i].color;
+      });
+      chart.update('active');
+    }
+
+    buildChart();
+  </script>
+
+</body>
+</html>
