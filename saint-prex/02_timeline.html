@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <!--
+    LIVRABLE 02 — CALENDRIER INTERACTIF DE COMMERCIALISATION
+    Saint-Prex — Barnes Suisse SA · Rendez-vous 26 juin 2026
+    CDN : Google Fonts uniquement
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendrier — Saint-Prex — Barnes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --c-navy:#0A1628; --c-navy-2:#0F1F38; --c-navy-3:#152845;
+      --c-gold:#C9A96E; --c-gold-l:#E4CFA0; --c-gold-d:#8A6F45;
+      --c-ivory:#F5F0E8; --c-ivory-d:#C8C3B8;
+      --c-green:#2D6A4F; --c-green-l:#52B788;
+      --font-serif:'Cormorant Garamond',Georgia,serif;
+      --font-sans:'Inter',system-ui,sans-serif;
+      --ease:cubic-bezier(.22,1,.36,1);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{font-size:16px;scroll-behavior:smooth;}
+    body{background:var(--c-navy);font-family:var(--font-sans);color:var(--c-ivory);min-height:100dvh;-webkit-font-smoothing:antialiased;}
+
+    /* NAV */
+    nav{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:0 clamp(24px,4vw,64px);height:64px;
+      background:rgba(10,22,40,0.96);
+      border-bottom:1px solid rgba(201,169,110,0.15);
+      position:sticky;top:0;z-index:100;
+    }
+    nav img{height:30px;filter:brightness(0) invert(1);}
+    .nav-back{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--c-gold-d);}
+
+    /* HEADER */
+    .page-header{
+      padding:clamp(48px,6vh,80px) clamp(32px,5vw,80px) 0;
+      max-width:1200px;margin:0 auto;
+    }
+    .eyebrow{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--c-gold);display:block;margin-bottom:16px;}
+    .page-header h1{
+      font-family:var(--font-serif);font-weight:300;font-size:clamp(36px,5vw,68px);
+      color:var(--c-ivory);line-height:1.08;margin-bottom:16px;
+    }
+    .page-header p{font-size:15px;color:rgba(245,240,232,0.5);line-height:1.7;max-width:60ch;}
+    .gold-line{width:40px;height:2px;background:var(--c-gold);margin:20px 0;}
+
+    /* PHASES TABS */
+    .phases-bar{
+      display:flex;gap:2px;
+      padding:clamp(32px,4vw,56px) clamp(32px,5vw,80px) 0;
+      max-width:1200px;margin:0 auto;overflow-x:auto;
+    }
+    .phase-tab{
+      display:flex;flex-direction:column;gap:6px;
+      padding:14px 20px;
+      border-top:2px solid transparent;
+      cursor:pointer;transition:border-color .25s,background .25s;
+      white-space:nowrap;
+      background:rgba(255,255,255,0.04);
+    }
+    .phase-tab.active,.phase-tab:hover{border-top-color:var(--c-gold);background:rgba(201,169,110,0.08);}
+    .phase-tab-name{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:rgba(245,240,232,0.5);}
+    .phase-tab.active .phase-tab-name{color:var(--c-gold);}
+    .phase-tab-dates{font-family:var(--font-serif);font-size:16px;color:var(--c-ivory);}
+
+    /* TIMELINE MAIN */
+    .timeline-wrap{
+      padding:clamp(32px,4vw,56px) clamp(32px,5vw,80px);
+      max-width:1200px;margin:0 auto;
+    }
+
+    /* VERTICAL TIMELINE DESKTOP */
+    .tl-track{
+      position:relative;
+      padding-left:60px;
+    }
+    .tl-track::before{
+      content:'';
+      position:absolute;left:20px;top:12px;bottom:12px;
+      width:1px;
+      background:linear-gradient(to bottom,var(--c-gold-d),rgba(201,169,110,0.1));
+    }
+
+    .tl-item{
+      position:relative;
+      margin-bottom:0;
+      opacity:0;transform:translateX(-16px);
+      transition:opacity .7s var(--ease),transform .7s var(--ease);
+    }
+    .tl-item.visible{opacity:1;transform:translateX(0);}
+
+    .tl-connector{
+      position:absolute;left:-60px;top:0;
+      display:flex;flex-direction:column;align-items:center;
+      width:60px;
+    }
+    .tl-dot-outer{
+      width:40px;height:40px;border-radius:50%;
+      border:1px solid rgba(201,169,110,0.3);
+      display:flex;align-items:center;justify-content:center;
+      background:var(--c-navy);
+      transition:border-color .25s,background .25s;
+      cursor:pointer;
+    }
+    .tl-item:hover .tl-dot-outer{border-color:var(--c-gold);background:rgba(201,169,110,0.1);}
+    .tl-dot-inner{
+      width:12px;height:12px;border-radius:50%;
+      background:var(--c-gold-d);
+      transition:background .25s,transform .25s;
+    }
+    .tl-item.active-step .tl-dot-outer{border-color:var(--c-gold);background:var(--c-navy-3);}
+    .tl-item.active-step .tl-dot-inner{background:var(--c-gold);transform:scale(1.3);}
+
+    .tl-line-seg{
+      width:1px;height:100%;min-height:60px;
+      background:rgba(201,169,110,0.12);
+    }
+    .tl-item:last-child .tl-line-seg{display:none;}
+
+    .tl-body{
+      display:grid;grid-template-columns:200px 1fr;
+      gap:24px;padding:24px 0 48px;
+      align-items:start;
+    }
+    .tl-date-block{}
+    .tl-month{
+      font-size:10px;letter-spacing:.22em;text-transform:uppercase;
+      color:var(--c-gold);margin-bottom:4px;
+    }
+    .tl-day{
+      font-family:var(--font-serif);
+      font-size:clamp(28px,3vw,44px);font-weight:300;
+      color:var(--c-ivory);line-height:1;
+    }
+    .tl-year{font-size:12px;color:rgba(245,240,232,0.35);margin-top:2px;}
+
+    .tl-content{}
+    .tl-phase-tag{
+      font-size:9px;letter-spacing:.28em;text-transform:uppercase;
+      color:var(--c-gold-d);
+      border:1px solid rgba(201,169,110,0.2);
+      padding:4px 12px;display:inline-block;margin-bottom:14px;
+    }
+    .tl-title{
+      font-family:var(--font-serif);
+      font-size:clamp(22px,2.2vw,30px);font-weight:400;
+      color:var(--c-ivory);line-height:1.15;margin-bottom:12px;
+    }
+    .tl-desc{
+      font-size:14.5px;color:rgba(245,240,232,0.55);
+      line-height:1.75;max-width:60ch;margin-bottom:20px;
+    }
+    .tl-deliverables{
+      display:flex;flex-direction:column;gap:8px;
+    }
+    .tl-deliverable{
+      display:flex;align-items:flex-start;gap:12px;
+      font-size:13.5px;color:rgba(245,240,232,0.6);
+    }
+    .tl-deliverable-icon{
+      width:20px;height:20px;flex-shrink:0;margin-top:1px;
+      display:flex;align-items:center;justify-content:center;
+    }
+    .tl-deliverable-icon svg{width:14px;height:14px;color:var(--c-gold);}
+
+    .tl-highlight{
+      margin-top:20px;
+      padding:16px 20px;
+      border-left:2px solid var(--c-gold);
+      background:rgba(201,169,110,0.05);
+    }
+    .tl-highlight p{
+      font-family:var(--font-serif);
+      font-size:16px;font-style:italic;font-weight:300;
+      color:var(--c-ivory-d);max-width:none;line-height:1.55;
+    }
+
+    /* PROGRESS BAR */
+    .progress-track{
+      padding:0 clamp(32px,5vw,80px) 40px;
+      max-width:1200px;margin:0 auto;
+    }
+    .progress-label{
+      font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+      color:var(--c-gold-d);margin-bottom:12px;
+    }
+    .progress-bar{
+      height:2px;background:rgba(201,169,110,0.1);
+      position:relative;overflow:hidden;
+    }
+    .progress-fill{
+      height:100%;background:var(--c-gold);
+      width:0%;transition:width 1.5s var(--ease);
+    }
+    .progress-ticks{
+      display:flex;justify-content:space-between;
+      margin-top:8px;
+    }
+    .progress-tick{
+      font-size:10px;color:rgba(245,240,232,0.3);
+      letter-spacing:.06em;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:768px){
+      .tl-body{grid-template-columns:1fr;gap:12px;}
+      .tl-track{padding-left:48px;}
+      .tl-connector{left:-48px;width:48px;}
+      .phases-bar{padding-left:24px;padding-right:24px;}
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <img src="assets/img/barnes-logo.png" alt="Barnes">
+    <a href="index.html" class="nav-back">← Retour au dossier</a>
+  </nav>
+
+  <div class="page-header">
+    <span class="eyebrow">02 — Calendrier de commercialisation</span>
+    <h1>De la préparation<br>à la signature</h1>
+    <div class="gold-line"></div>
+    <p>Chronologie stratégique de la mise en marché — du repérage du 26 juin à la signature de l'acte authentique en Q4 2026 – Q1 2027.</p>
+  </div>
+
+  <!-- Progress tracker -->
+  <div class="progress-track" style="margin-top:40px;">
+    <p class="progress-label">Progression de la commercialisation</p>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="progress-ticks">
+      <span class="progress-tick">26 Juin</span>
+      <span class="progress-tick">29 Juin–3 Juil.</span>
+      <span class="progress-tick">8–15 Juillet</span>
+      <span class="progress-tick">Q4 2026</span>
+      <span class="progress-tick">Signature</span>
+    </div>
+  </div>
+
+  <!-- Phase tabs -->
+  <div class="phases-bar">
+    <div class="phase-tab active" data-phase="0">
+      <span class="phase-tab-name">Phase 1 · Repérage</span>
+      <span class="phase-tab-dates">26 Juin</span>
+    </div>
+    <div class="phase-tab" data-phase="1">
+      <span class="phase-tab-name">Phase 2 · Photographe</span>
+      <span class="phase-tab-dates">29 Juin – 3 Juil.</span>
+    </div>
+    <div class="phase-tab" data-phase="2">
+      <span class="phase-tab-name">Phase 3 · Shooting</span>
+      <span class="phase-tab-dates">8–15 Juillet</span>
+    </div>
+    <div class="phase-tab" data-phase="3">
+      <span class="phase-tab-name">Phase 4 · Lancement</span>
+      <span class="phase-tab-dates">Q4 2026</span>
+    </div>
+    <div class="phase-tab" data-phase="4">
+      <span class="phase-tab-name">Phase 5 · Transaction</span>
+      <span class="phase-tab-dates">Q4 2026 – Q1 2027</span>
+    </div>
+  </div>
+
+  <!-- Timeline -->
+  <div class="timeline-wrap">
+    <div class="tl-track" id="tl-track">
+
+      <!-- Étape 1 -->
+      <div class="tl-item" data-step="0">
+        <div class="tl-connector">
+          <div class="tl-dot-outer"><div class="tl-dot-inner"></div></div>
+          <div class="tl-line-seg"></div>
+        </div>
+        <div class="tl-body">
+          <div class="tl-date-block">
+            <p class="tl-month">Juin 2026</p>
+            <p class="tl-day">26</p>
+            <p class="tl-year">Jeudi</p>
+          </div>
+          <div class="tl-content">
+            <span class="tl-phase-tag">Phase 1 — Repérage visuel</span>
+            <h2 class="tl-title">Shooting de repérage<br>Pierrick Beutler de Morais</h2>
+            <p class="tl-desc">Première visite sur site pour identifier les angles de prises de vue, les conditions de lumière optimales et le scénario narratif des contenus visuels.</p>
+            <div class="tl-deliverables">
+              <div class="tl-deliverable">
+                <div class="tl-deliverable-icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 2"/></svg></div>
+                Durée : demi-journée sur site
+              </div>
+              <div class="tl-deliverable">
+                <div class="tl-deliverable-icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="12" height="9" rx="1"/><path d="M10 4V3a2 2 0 00-4 0v1"/></svg></div>
+                Présence : Pierrick Beutler de Morais
+              </div>
+              <div class="tl-deliverable">
+                <div class="tl-deliverable-icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 4L8 9 5 6l-3 3"/></svg></div>
+                Livrable : plan de tournage validé pour le 8 juillet
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Étape 2 -->
+      <div class="tl-item" data-step="1">
+        <div class="tl-connector">
+          <div class="tl-dot-outer"><div class="tl-dot-inner"></div></div>
+          <div class="tl-line-seg"></div>
+        </div>
+        <div class="tl-body">
+          <div class="tl-date-block">
+            <p class="tl-month">Juin – Juil. 2026</p>
+            <p class="tl-day">29–3</p>
+            <p class="tl-year">À confirmer</p>
+          </div>
+          <div class="tl-content">
+            <span class="tl-phase-tag">Phase 2 — Photographe</span>
+            <h2 class="tl-title">Zacharie Maille<br>Photographe & vidéaste d'exception</h2>
+            <span style="display:inline-block;font-family:var(--font-serif);font-size:14px;font-style:italic;font-weight:300;color:var(--c-gold-l);letter-spacing:.04em;border:1px solid rgba(201,169,110,0.28);padding:5px 16px;margin-bottom:18px;">À confirmer selon disponibilités</span>
+            <p class="tl-desc">Zacharie Maille, photographe d'architecture et de prestige reconnu internationalement, est présent en Suisse du 29 juin au 3 juillet — une fenêtre exceptionnelle pour engager l'un des artistes visuels les plus demandés du marché immobilier de luxe.</p>
+            <div class="tl-deliverables">
+              <div class="tl-deliverable">
+                <div class="tl-deliverable-icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 2"/></svg></div>
+                Présent en Suisse : 29 juin – 3 juillet 2026
+              </div>
+              <div class="tl-deliverable">
+                <div class="tl-deliverable-icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="12" height="9" rx="1"/><path d="M10 4V3a2 2 0 00-4 0v1"/></svg></div>
+                <a href="https://instagram.com/zachariemaille_" target="_blank" rel="noopener" style="color:var(--c-gold);text-decoration:none;">@zachariemaille_</a> — profil Instagram
+              </div>
+              <div class="tl-deliverable">
+                <div class="tl-deliverable-icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 4L8 9 5 6l-3 3"/></svg></div>
+                Décision à confirmer selon disponibilités et agenda
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Étape 3 -->
+      <div class="tl-item" data-step="2">
+        <div class="tl-connector">
+          <div class="tl-dot-outer"><div class="tl-dot-inner"></div></div>
+          <div class="tl-line-seg"></div>
+        </div>
+        <div class="tl-body">
+          <div class="tl-date-block">
+            <p class="tl-month">Juillet 2026</p>
+            <p class="tl-day">8–15</p>
+            <p class="tl-year">Semaine principale</p>
+          </div>
+          <div class="tl-content">
+            <span class="tl-phase-tag">Phase 3 — Production visuelle</span>
+            <h2 class="tl-title">Shooting principal<br>Photo & Vidéo</h2>
+            <p class="tl-desc">Production principale avec équipe professionnelle : architecture intérieure et extérieure, drone, coucher de soleil lacustre. Film cinématographique 16:9 du domaine.</p>
+            <div class="tl-deliverables">
+              <div class="tl-deliverable">
+                <div class="tl-deliverable-icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="5" width="12" height="8" rx="1"/><path d="M10 9l-4-2v4l4-2z"/></svg></div>
+                40–60 photos HD haute résolution sélectionnées
+              </div>
+              <div class="tl-deliverable">
+                <div class="tl-deliverable-icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h12M6 4l-4 4 4 4M10 4l4 4-4 4"/></svg></div>
+                Drone 4K — vues aériennes, façade lac, domaine
+              </div>
+              <div class="tl-deliverable">
+                <div class="tl-deliverable-icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 5v6M5 8h6"/></svg></div>
+                Film 16:9 — 2–3 minutes, version FR et EN
+              </div>
+              <div class="tl-deliverable">
+                <div class="tl-deliverable-icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3h10v10H3z"/><path d="M7 7h2v4H7zM7 5h2"/></svg></div>
+                Délai de livraison : 7–10 jours ouvrés après la séance
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Étape 4 -->
+      <div class="tl-item" data-step="3">
+        <div class="tl-connector">
+          <div class="tl-dot-outer"><div class="tl-dot-inner"></div></div>
+          <div class="tl-line-seg"></div>
+        </div>
+        <div class="tl-body">
+          <div class="tl-date-block">
+            <p class="tl-month">Q4 2026</p>
+            <p class="tl-day">—</p>
+            <p class="tl-year">Oct. – Déc.</p>
+          </div>
+          <div class="tl-content">
+            <span class="tl-phase-tag">Phase 4 — Réseau international</span>
+            <h2 class="tl-title">Lancement commercial<br>Réseau Barnes International</h2>
+            <p class="tl-desc">Activation du réseau mondial Barnes dans les marchés clés : Genève, Paris, Londres, Dubai, Singapour, New York. Présentation simultanée aux bureaux Barnes les plus actifs sur les actifs lacustres suisses.</p>
+            <div class="tl-deliverables">
+              <div class="tl-deliverable">
+                <div class="tl-deliverable-icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 4v8M4 6.5c0 0 4-3 8 0M4 9.5c0 0 4 3 8 0"/></svg></div>
+                6 marchés cibles : CH · FR · UK · UAE · SG · US
+              </div>
+              <div class="tl-deliverable">
+                <div class="tl-deliverable-icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 6h12M6 2l-4 4 4 4M10 2l4 4-4 4" transform="rotate(180 8 8)"/></svg></div>
+                Profils cibles : UHNWI, family offices, clients Moyen-Orient
+              </div>
+              <div class="tl-deliverable">
+                <div class="tl-deliverable-icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="10" height="10" rx="1"/><path d="M7 7h2v4H7zM7 5.5h2"/></svg></div>
+                Dossier de présentation international — FR + EN
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Étape 5 -->
+      <div class="tl-item" data-step="4">
+        <div class="tl-connector">
+          <div class="tl-dot-outer" style="border-color:var(--c-gold);"><div class="tl-dot-inner" style="background:var(--c-gold);"></div></div>
+        </div>
+        <div class="tl-body">
+          <div class="tl-date-block">
+            <p class="tl-month">Q4 2026 – Q1 2027</p>
+            <p class="tl-day">—</p>
+            <p class="tl-year">Transaction</p>
+          </div>
+          <div class="tl-content">
+            <span class="tl-phase-tag">Phase 5 — Transaction & closing</span>
+            <h2 class="tl-title">Négociation, due diligence<br>et signature</h2>
+            <p class="tl-desc">Accompagnement complet de la phase de négociation jusqu'à la signature de l'acte authentique. Coordination avec la Banque Dreyfus pour la sécurisation KYC et la structuration financière.</p>
+            <div class="tl-deliverables">
+              <div class="tl-deliverable">
+                <div class="tl-deliverable-icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 8l3 3 5-6"/></svg></div>
+                Coordination notariale — droit suisse de la propriété
+              </div>
+              <div class="tl-deliverable">
+                <div class="tl-deliverable-icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 8l3 3 5-6"/></svg></div>
+                KYC acquéreur — Banque Dreyfus & Cie SA
+              </div>
+              <div class="tl-deliverable">
+                <div class="tl-deliverable-icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 8l3 3 5-6"/></svg></div>
+                Remise des clés et accompagnement post-transaction
+              </div>
+            </div>
+            <div class="tl-highlight" style="border-color:var(--c-gold);">
+              <p>L'objectif de Barnes est de vous accompagner jusqu'à la signature dans des conditions optimales — prix, délai et sécurité juridique.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /tl-track -->
+  </div><!-- /timeline-wrap -->
+
+  <footer style="padding:24px clamp(32px,5vw,80px);display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(201,169,110,0.12);flex-wrap:wrap;gap:12px;">
+    <img src="assets/img/barnes-logo.png" alt="Barnes" style="height:26px;filter:brightness(0) invert(1);">
+    <p style="font-size:11px;color:rgba(245,240,232,0.25);">Document confidentiel · Barnes Suisse SA · Rendez-vous 26 juin 2026</p>
+    <a href="index.html" style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--c-gold-d);">← Retour</a>
+  </footer>
+
+  <script>
+    /* Reveal items */
+    const items = document.querySelectorAll('.tl-item');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          const idx = Array.from(items).indexOf(e.target);
+          setTimeout(() => e.target.classList.add('visible'), idx * 80);
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    items.forEach(el => obs.observe(el));
+
+    /* Progress bar */
+    const fill = document.getElementById('progress-fill');
+    const obs2 = new IntersectionObserver(() => {
+      fill.style.width = '20%'; // 1/5 phases completed
+    }, { threshold: 0.1 });
+    obs2.observe(fill.parentElement);
+
+    /* Phase tabs scroll */
+    const tabs = document.querySelectorAll('.phase-tab');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const phase = parseInt(tab.dataset.phase);
+        const targetItem = items[phase];
+        if (targetItem) {
+          targetItem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          items.forEach(i => i.classList.remove('active-step'));
+          targetItem.classList.add('active-step');
+        }
+      });
+    });
+
+    /* Update active tab on scroll */
+    const tabObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const idx = Array.from(items).indexOf(e.target);
+          if (idx >= 0) {
+            tabs.forEach(t => t.classList.remove('active'));
+            const tabIdx = Math.min(idx, tabs.length - 1);
+            tabs[tabIdx].classList.add('active');
+          }
+        }
+      });
+    }, { threshold: 0.5 });
+    items.forEach(el => tabObs.observe(el));
+  </script>
+
+</body>
+</html>

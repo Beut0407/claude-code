@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <!--
+    DOSSIER DE PRÉSENTATION — M. D***
+    Route de Morges 29A/29B/29A1 — Saint-Prex, Vaud
+    Barnes Suisse SA — Agence de Morges
+    Conseiller : Pierrick Beutler de Morais
+    Rendez-vous : 26 juin 2026, 11h00
+
+    DÉPENDANCES : Google Fonts (Cormorant Garamond + Inter)
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dossier Confidentiel — Saint-Prex — Barnes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --c-navy: #0A1628; --c-navy-2: #0F1F38; --c-navy-3: #152845;
+      --c-gold: #C9A96E; --c-gold-l: #E4CFA0; --c-gold-d: #8A6F45;
+      --c-ivory: #F5F0E8; --c-ivory-d: #D8D4CC;
+      --c-anthracite: #2C2C2C;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; }
+    body {
+      background: var(--c-navy);
+      font-family: var(--font-sans);
+      min-height: 100dvh;
+      display: flex; flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* HEADER */
+    header {
+      padding: 40px 64px 32px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid rgba(201,169,110,0.15);
+    }
+    .barnes-logo img {
+      height: 38px; width: auto;
+      filter: brightness(0) invert(1);
+    }
+    .confidential-stamp {
+      font-family: var(--font-sans);
+      font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase;
+      color: var(--c-gold);
+      border: 1px solid var(--c-gold-d);
+      padding: 6px 16px;
+    }
+
+    /* HERO */
+    .hero {
+      flex: 1;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 64px 40px 40px;
+      text-align: center;
+    }
+    .hero-eyebrow {
+      font-family: var(--font-sans);
+      font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--c-gold); margin-bottom: 24px;
+    }
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(42px, 5vw, 72px);
+      font-weight: 300; color: var(--c-ivory);
+      line-height: 1.1; margin-bottom: 12px;
+    }
+    .hero-title em { font-style: italic; color: var(--c-gold-l); }
+    .hero-sub {
+      font-family: var(--font-serif);
+      font-size: clamp(16px, 1.6vw, 22px);
+      font-style: italic; font-weight: 300;
+      color: rgba(245,240,232,0.55);
+      margin-bottom: 48px;
+    }
+    .hero-meta {
+      display: flex; gap: 48px; justify-content: center;
+      margin-bottom: 64px; flex-wrap: wrap;
+    }
+    .meta-item { text-align: center; }
+    .meta-value {
+      font-family: var(--font-serif);
+      font-size: 28px; font-weight: 300;
+      color: var(--c-gold); display: block; line-height: 1;
+      margin-bottom: 6px;
+    }
+    .meta-label {
+      font-size: 10px; letter-spacing: 0.2em;
+      text-transform: uppercase; color: rgba(245,240,232,0.4);
+    }
+    .meta-sep { width: 1px; height: 44px; background: rgba(201,169,110,0.2); margin: auto 0; }
+
+    /* CARDS GRID */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+      max-width: 1080px; width: 100%; margin: 0 auto;
+      padding: 0 40px 64px;
+    }
+    .card {
+      background: var(--c-navy-2);
+      border: 1px solid rgba(201,169,110,0.12);
+      padding: 40px;
+      text-decoration: none;
+      display: flex; flex-direction: column; gap: 12px;
+      transition: background 0.25s, border-color 0.25s;
+      cursor: pointer;
+      position: relative; overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute; top: 0; left: 0;
+      width: 3px; height: 0;
+      background: var(--c-gold);
+      transition: height 0.3s cubic-bezier(0.22,1,0.36,1);
+    }
+    .card:hover { background: var(--c-navy-3); border-color: rgba(201,169,110,0.3); }
+    .card:hover::before { height: 100%; }
+    .card-num {
+      font-size: 10px; letter-spacing: 0.28em;
+      text-transform: uppercase; color: var(--c-gold-d);
+    }
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 24px; font-weight: 400;
+      color: var(--c-ivory); line-height: 1.2;
+    }
+    .card-desc {
+      font-size: 13px; color: rgba(245,240,232,0.5);
+      line-height: 1.65;
+    }
+    .card-arrow {
+      margin-top: auto; padding-top: 20px;
+      font-size: 11px; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--c-gold);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .card-arrow::after {
+      content: '';
+      flex: 1; height: 1px;
+      background: linear-gradient(to right, var(--c-gold-d), transparent);
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid rgba(201,169,110,0.1);
+      padding: 20px 64px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px;
+    }
+    footer p { font-size: 11px; color: rgba(245,240,232,0.3); }
+
+    @media (max-width: 768px) {
+      header { padding: 24px 24px 20px; }
+      .hero { padding: 40px 24px 24px; }
+      .grid { grid-template-columns: 1fr; padding: 0 24px 40px; }
+      footer { padding: 20px 24px; }
+      .hero-meta { gap: 24px; }
+      .meta-sep { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="barnes-logo">
+      <img src="assets/img/barnes-logo.png" alt="Barnes International Realty">
+    </div>
+    <div class="confidential-stamp">Confidentiel</div>
+  </header>
+
+  <main class="hero">
+    <p class="hero-eyebrow">Rendez-vous du 26 juin 2026, 11h00 · Barnes Suisse SA, Agence de Morges</p>
+    <h1 class="hero-title">Domaine privé<br><em>pieds dans l'eau</em></h1>
+    <p class="hero-sub">Route de Morges 29A — Saint-Prex, Canton de Vaud</p>
+
+    <div class="hero-meta">
+      <div class="meta-item">
+        <span class="meta-value">CHF 36M</span>
+        <span class="meta-label">Prix de commercialisation</span>
+      </div>
+      <div class="meta-sep"></div>
+      <div class="meta-item">
+        <span class="meta-value">10'458 m²</span>
+        <span class="meta-label">Domaine total</span>
+      </div>
+      <div class="meta-sep"></div>
+      <div class="meta-item">
+        <span class="meta-value">761 m²</span>
+        <span class="meta-label">Surface habitable</span>
+      </div>
+      <div class="meta-sep"></div>
+      <div class="meta-item">
+        <span class="meta-value">2015</span>
+        <span class="meta-label">Année de construction</span>
+      </div>
+    </div>
+  </main>
+
+  <div class="grid">
+    <a class="card" href="01_presentation_rdv.html">
+      <span class="card-num">01 — Document principal</span>
+      <h2 class="card-title">Présentation<br>du rendez-vous</h2>
+      <p class="card-desc">Synthèse exécutive · Stratégie de commercialisation · 3 scénarios prix · Partenaires · Équipe Barnes · Annexe valorisation</p>
+      <span class="card-arrow">Ouvrir le dossier</span>
+    </a>
+
+    <a class="card" href="02_timeline.html">
+      <span class="card-num">02 — Planification</span>
+      <h2 class="card-title">Calendrier de<br>commercialisation</h2>
+      <p class="card-desc">Timeline interactive · Repérage 26 juin · Shooting 8–15 juillet · Lancement réseau Barnes International · Q4 2026 – Q1 2027</p>
+      <span class="card-arrow">Voir le calendrier</span>
+    </a>
+
+    <a class="card" href="03_cartographie_acheteurs.html">
+      <span class="card-num">03 — Analyse</span>
+      <h2 class="card-title">Cartographie<br>des acquéreurs</h2>
+      <p class="card-desc">Matrice des 6 profils · Probabilité d'acquisition · Motivation · Canal Barnes · Visualisation interactive</p>
+      <span class="card-arrow">Voir la matrice</span>
+    </a>
+
+    <a class="card" href="04_site_apercu.html">
+      <span class="card-num">04 — Site dédié</span>
+      <h2 class="card-title">Aperçu du site<br>de la propriété</h2>
+      <p class="card-desc">Hero · Chiffres clés · Prochaines étapes · Design exclusif Barnes · Mobile-ready</p>
+      <span class="card-arrow">Voir l'aperçu</span>
+    </a>
+  </div>
+
+  <footer>
+    <p>© 2026 Barnes Suisse SA — Agence de Morges · Pierrick Beutler de Morais</p>
+    <p>Document strictement confidentiel — usage interne et présentation cliente uniquement</p>
+  </footer>
+
+</body>
+</html>
